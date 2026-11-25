@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://reminising.com'),
   title: { default: 'Reminising', template: '%s | Reminising' },
   description: 'Discover Reminising, a project about gathering photographs and memories to tell a loved one’s life story.',
-  icons: { icon: '/icon.svg' },
 };
 
 export default function Layout({children}: {children: React.ReactNode}) {

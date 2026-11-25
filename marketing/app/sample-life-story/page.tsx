@@ -11,11 +11,12 @@ const story = [
   'May Elaine’s light continue to shine through the lives she touched.',
 ];
 
-const photos = [
-  ['Img04431', 'Black-and-white portrait of Elaine'],
-  ['Img11361', 'A group of four posing for a family portrait'],
-  ['Property1Variant3', 'A group on horseback outdoors'],
-];
+function StoryPhoto({ asset, alt, style }: { asset: string; alt: string; style: string }) {
+  return <figure className={`story-photo story-photo--${style}`}>
+    <img src={`/media/sample-${asset}.webp`} alt={alt}
+      loading={style === 'portrait' ? 'eager' : 'lazy'} />
+  </figure>;
+}
 
 export default function Sample() {
   return <>
@@ -24,12 +25,19 @@ export default function Sample() {
       <article className="reading">
         <p className="eyebrow">Sample life story</p>
         <h1>Remembering Elaine</h1>
-        <p className="sample-notice">This read-only demonstration uses a pseudonym and omits identifying details. Contributions and editing are unavailable.</p>
-        <div className="story-photos">
-          {photos.map(([asset, alt]) => <img key={asset} src={`/media/sample-${asset}.webp`} alt={alt} />)}
+        <div className="story-context">
+          <p><strong>3</strong> photographs</p>
+          <div>
+            <p>See how shared memories and photographs can come together in one life story.</p>
+            <p className="story-status">Contributing and editing are unavailable in this sample.</p>
+          </div>
         </div>
-        {story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        <a href="/#how-it-works">Return to How it works</a>
+        <StoryPhoto asset="Img04431" alt="Black-and-white portrait of Elaine" style="portrait" />
+        <p>{story[0]}</p>
+        <StoryPhoto asset="Img11361" alt="A family posing together for a portrait" style="family" />
+        <p>{story[1]}</p>
+        <StoryPhoto asset="Property1Variant3" alt="A group on horseback outdoors" style="outdoors" />
+        {story.slice(2).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       </article>
     </main>
   </>;

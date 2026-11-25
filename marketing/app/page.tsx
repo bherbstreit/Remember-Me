@@ -55,11 +55,14 @@ export default function Home() {
       <section className="search-band" aria-labelledby="search-heading">
         <div className="wrap">
           <h2 id="search-heading">Who are you looking for?</h2>
-          <div className="search-preview">
-            <span><img src="/media/landing-SearchIcon.svg" alt="" width="22" height="22" /> Enter their name…</span>
-            <button type="button" disabled>Search</button>
+          <div className="search-demo">
+            <div className="search-preview" aria-hidden="true">
+              <span><img src="/media/landing-SearchIcon.svg" alt="" width="22" height="22" /> Enter their name…</span>
+              <button type="button" disabled>Search</button>
+            </div>
+            <p className="profile-cta" aria-hidden="true">Start a remembrance profile</p>
+            <p className="search-status"><span>Coming soon</span><span className="sr-only">. Person search and remembrance profiles are in development.</span></p>
           </div>
-          <p><span className="profile-cta">Start a remembrance profile</span><br />Person search, login, and profile creation are currently unavailable.</p>
         </div>
       </section>
       <section className="phoenix" id="phoenix" aria-labelledby="phoenix-heading">
