@@ -1,7 +1,32 @@
 import { Gallery } from '../components/gallery';
 import { ArrowLink, Header, inquiry } from '../components/site';
 
-export const metadata = { alternates: { canonical: '/' } };
+const shareTagline = "Celebrating a loved one's life & legacy";
+const shareImage = {
+  url: '/media/reminising-share.jpg',
+  width: 1200,
+  height: 1200,
+  alt: 'Reminising logo over a wall of framed photographs',
+};
+
+export const metadata = {
+  alternates: { canonical: '/' },
+  description: shareTagline,
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Reminising',
+    title: 'Reminising',
+    description: shareTagline,
+    images: [shareImage],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Reminising',
+    description: shareTagline,
+    images: [shareImage],
+  },
+};
 
 const steps = [
   ['Find or start a profile', 'The planned platform will let you look up a life story by name or start a remembrance.'],
@@ -24,13 +49,13 @@ const questions = [
 
 export default function Home() {
   return <>
-    <div className="home-header"><Header /></div>
+    <Header home />
     <main id="main" tabIndex={-1}>
       <div className="hero">
         <div className="hero-inner wrap">
           <div className="hero-copy">
             <h1>Tell their life story,<br className="desktop-break" /> one memory at a time.</h1>
-            <p>Celebrate the life of someone who has died. Bring together the people who knew them to share photographs and memories and tell a fuller story of who they were.</p>
+            <p>Celebrate the life of someone who has died. Bring together the people who knew them to share photographs and memories and tell a fuller story of who they were for years to come.</p>
             <a className="button" href="#how-it-works">See how it works</a>
           </div>
           <Gallery />

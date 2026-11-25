@@ -1,12 +1,14 @@
+import { FloatingHeader } from './floating-header';
+
 export const email = 'hello@alwaysremember.me';
 export function inquiry(subject: string) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
 
-export function Logo() {
+function Logo({ home }: { home: boolean }) {
   return <a className="logo" href="/" aria-label="Reminising home">
-    <img src="/media/landing-Group52.svg" alt="" width="421" height="85" />
-    <span aria-hidden="true">Us</span>
+    {home && <img className="logo-tagline" src="/media/logo-tagline-dark.webp" alt="" width="840" height="225" />}
+    <img className="logo-wordmark" src="/media/logo-dark.webp" alt="" width="840" height="169" />
   </a>;
 }
 
@@ -15,13 +17,13 @@ const navigation = [
   ['FAQ', '/#faq'], ['Contact', inquiry('Reminising inquiry')],
 ];
 
-export function Header() {
-  return <header className="site-header wrap">
-    <Logo />
+export function Header({ home = false }: { home?: boolean }) {
+  return <FloatingHeader home={home}><header className="site-header wrap">
+    <Logo home={home} />
     <nav aria-label="Main navigation">
       {navigation.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
     </nav>
-  </header>;
+  </header></FloatingHeader>;
 }
 
 const footerGroups = [
@@ -38,7 +40,9 @@ export function Footer() {
   return <footer className="footer">
     <div className="wrap footer-grid">
       <div>
-        <a className="footer-brand" href="/">Reminising</a>
+        <a className="footer-brand" href="/" aria-label="Reminising home">
+          <img src="/media/logo-tagline-white.webp" alt="" width="840" height="225" loading="lazy" />
+        </a>
         <p className="footer-entity">Reminising LLC<br />An Arizona limited liability company</p>
       </div>
       {footerGroups.map(({label, links}) => <nav key={label} aria-label={label}>
