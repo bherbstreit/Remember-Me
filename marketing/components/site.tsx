@@ -37,7 +37,10 @@ const footerGroups = [
 export function Footer() {
   return <footer className="footer">
     <div className="wrap footer-grid">
-      <a className="footer-brand" href="/">Reminising</a>
+      <div>
+        <a className="footer-brand" href="/">Reminising</a>
+        <p className="footer-entity">Reminising LLC<br />An Arizona limited liability company</p>
+      </div>
       {footerGroups.map(({label, links}) => <nav key={label} aria-label={label}>
         <h2>{label}</h2>
         <ul>{links.map(([name, url]) => <li key={name}><a href={url}>{name}</a></li>)}</ul>
