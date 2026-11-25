@@ -25,6 +25,8 @@ export function Gallery() {
     >
       <img src={`/media/landing-${asset}.webp`} alt="" fetchPriority={index === 0 ? 'high' : 'auto'} />
     </button>)}
-    <p className="caption" id="gallery-caption" role="status">{photos[visible].caption}</p>
+    <p className={`caption caption-for-${visible}`} id="gallery-caption" role="status">
+      <span>{photos[visible].caption}</span>
+    </p>
   </div>;
 }
