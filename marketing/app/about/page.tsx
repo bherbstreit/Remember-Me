@@ -19,8 +19,8 @@ export default function About() {
       {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
       <p>Bailey Herbstreit<br />Founder, Reminising</p>
       <div className="inquiry-links">
-        <ArrowLink href={inquiry('Research participation')}>Participate in research</ArrowLink>
-        <ArrowLink href={inquiry('Reminising inquiry')}>Get in touch</ArrowLink>
+        <ArrowLink href={inquiry('Participate in research')}>Participate in research</ArrowLink>
+        <ArrowLink href={inquiry('General inquiry')}>Get in touch</ArrowLink>
       </div>
     </main>
   </>;

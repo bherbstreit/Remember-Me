@@ -1,13 +1,19 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 const reasons = [
   'Sign up for early access', 'Become a partner', 'Careers',
-  'Participate in research', 'Phoenix storytelling services', 'General inquiry', 'Other',
+  'Participate in research', 'Phoenix storytelling services', 'Investment inquiries',
+  'Development collaboration', 'General inquiry', 'Other',
 ];
 
 export function ContactForm({ email }: { email: string }) {
+  const [reason, setReason] = useState('');
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('reason');
+    if (requested && reasons.includes(requested)) setReason(requested);
+  }, []);
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sent' | 'error'>('idle');
 
@@ -29,6 +35,7 @@ export function ContactForm({ email }: { email: string }) {
         return;
       }
       form.reset();
+      setReason('');
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -46,7 +53,7 @@ export function ContactForm({ email }: { email: string }) {
         <label>Email *<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
       </div>
       <label>Why are you contacting us? *
-        <select name="reason" defaultValue="" required>
+        <select name="reason" value={reason} onChange={event => setReason(event.target.value)} required>
           <option value="" disabled>Select a reason</option>
           {reasons.map(reason => <option key={reason}>{reason}</option>)}
         </select>

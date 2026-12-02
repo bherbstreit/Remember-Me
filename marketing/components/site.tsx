@@ -1,8 +1,8 @@
 import { FloatingHeader } from './floating-header';
 
 export const email = 'hello@reminising.com';
-export function inquiry(subject: string) {
-  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+export function inquiry(reason: string) {
+  return `/contact/?reason=${encodeURIComponent(reason)}`;
 }
 
 function Logo({ home }: { home: boolean }) {
@@ -29,8 +29,8 @@ export function Header({ home = false }: { home?: boolean }) {
 const footerGroups = [
   { label: 'Explore', links: [['Home', '/'], ['How it works', '/#how-it-works'], ['Sample life story', '/sample-life-story/'], ['Phoenix services', '/#phoenix']] },
   { label: 'Company', links: [
-    ['About Us', '/about/'], ['Participate in research', inquiry('Research participation')],
-    ['Partnership inquiries', inquiry('Partnership inquiry')], ['Investment inquiries', inquiry('Investment inquiry')],
+    ['About Us', '/about/'], ['Participate in research', inquiry('Participate in research')],
+    ['Partnership inquiries', inquiry('Become a partner')], ['Investment inquiries', inquiry('Investment inquiries')],
     ['Development collaboration', inquiry('Development collaboration')],
   ] },
   { label: 'Support', links: [['FAQ', '/#faq'], ['Contact', '/contact/']] },

@@ -1,6 +1,7 @@
 const reasons = new Set([
   'Sign up for early access', 'Become a partner', 'Careers',
-  'Participate in research', 'Phoenix storytelling services', 'General inquiry', 'Other',
+  'Participate in research', 'Phoenix storytelling services', 'Investment inquiries',
+  'Development collaboration', 'General inquiry', 'Other',
 ]);
 const requiredBindings = ['CONTACT_SHEET_URL', 'CONTACT_SHEET_SECRET', 'CONTACT_RESEND_KEY', 'CONTACT_FROM'];
 
@@ -58,14 +59,46 @@ async function saveInquiry(env, reference, inquiry) {
   if (!response.ok || !(await response.json()).saved) throw new Error('Sheet write failed');
 }
 
-async function notify(env, id, inquiry) {
-  const body = JSON.stringify({
-    from: env.CONTACT_FROM,
-    to: ['hello@reminising.com'],
-    reply_to: inquiry.email,
-    subject: `Reminising inquiry: ${inquiry.reason}`,
-    text: `Name: ${inquiry.name}\nEmail: ${inquiry.email}\nReason: ${inquiry.reason}\n\n${inquiry.message || '(No message)'}\n\nReference: ${id}`,
-  });
+const inbox = 'hello@reminising.com';
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function receipt(inquiry, details, id) {
+  const intro = 'We received your message and will get back to you as soon as we can.';
+  const copy = escapeHtml(inquiry.message).replace(/\r?\n/g, '<br>');
+  return {
+    to: [inquiry.email],
+    reply_to: inbox,
+    subject: 'We received your message | Reminising',
+    text: `Thank you for contacting Reminising. ${intro}\n\nYour submission\n${details}\n\nReference: ${id}\n\nReminising LLC`,
+    html: `<!doctype html><html lang="en"><body style="margin:0;background:#fff9f0;color:#0c1a39;font:16px/1.6 Arial,sans-serif">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fff9f0">
+<tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff">
+<tr><td style="background:#0c1a39;padding:24px;color:#fff9f0">
+<img src="https://reminising.com/media/logo-email-white.png" width="210" alt="Reminising. Our lives. Our legacy." style="display:block;max-width:100%;height:auto;color:#fff9f0">
+</td></tr>
+<tr><td style="padding:24px">
+<h1 style="margin:0 0 12px;font:28px/1.2 Georgia,serif;color:#0c1a39">Thank you for reaching out</h1>
+<p style="margin:0 0 22px">${intro}</p>
+<h2 style="margin:0 0 10px;font:22px/1.3 Georgia,serif;color:#494928">A copy of your submission</h2>
+<div style="background:#fff9f0;padding:16px;overflow-wrap:anywhere">
+<p style="margin:0"><strong>Name:</strong> ${escapeHtml(inquiry.name)}<br>
+<strong>Email:</strong> ${escapeHtml(inquiry.email)}<br>
+<strong>Reason:</strong> ${escapeHtml(inquiry.reason)}</p>
+<p style="margin:12px 0 0"><strong>Message:</strong><br>${copy}</p>
+</div>
+<p style="margin:20px 0 0;color:#494928;font-size:14px">Reference: ${id}<br>Reminising LLC</p>
+</td></tr></table></td></tr></table></body></html>`,
+  };
+}
+
+async function notify(env, id, kind, email) {
+  const body = JSON.stringify({ from: env.CONTACT_FROM, ...email });
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await fetch('https://api.resend.com/emails', {
@@ -73,7 +106,7 @@ async function notify(env, id, inquiry) {
         headers: {
           Authorization: `Bearer ${env.CONTACT_RESEND_KEY}`,
           'Content-Type': 'application/json',
-          'Idempotency-Key': `contact-${id}`,
+          'Idempotency-Key': `contact-${kind}-${id}`,
         },
         body,
         signal: AbortSignal.timeout(8000),
@@ -85,7 +118,7 @@ async function notify(env, id, inquiry) {
     }
     if (attempt === 0) await new Promise(resolve => setTimeout(resolve, 1000));
   }
-  console.error(JSON.stringify({ event: 'contact_email_failed', id }));
+  console.error(JSON.stringify({ event: 'contact_email_failed', id, kind }));
 }
 
 export default {
@@ -112,7 +145,16 @@ export default {
       console.error(JSON.stringify({ event: 'contact_sheet_write_failed', id }));
       return reply(503);
     }
-    ctx.waitUntil(notify(env, id, inquiry));
+    const details = `Name: ${inquiry.name}\nEmail: ${inquiry.email}\nReason: ${inquiry.reason}\n\n${inquiry.message}`;
+    ctx.waitUntil(Promise.all([
+      notify(env, id, 'inbox', {
+        to: [inbox],
+        reply_to: inquiry.email,
+        subject: `Reminising inquiry: ${inquiry.reason}`,
+        text: `${details}\n\nReference: ${id}`,
+      }),
+      notify(env, id, 'receipt', receipt(inquiry, details, id)),
+    ]));
     return reply(201, true);
   },
 };
