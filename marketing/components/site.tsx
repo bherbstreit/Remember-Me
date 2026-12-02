@@ -1,6 +1,6 @@
 import { FloatingHeader } from './floating-header';
 
-export const email = 'hello@alwaysremember.me';
+export const email = 'hello@reminising.com';
 export function inquiry(subject: string) {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }
@@ -14,7 +14,7 @@ function Logo({ home }: { home: boolean }) {
 
 const navigation = [
   ['Home', '/'], ['How it works', '/#how-it-works'], ['About Us', '/about/'],
-  ['FAQ', '/#faq'], ['Contact', inquiry('Reminising inquiry')],
+  ['FAQ', '/#faq'], ['Contact', '/contact/'],
 ];
 
 export function Header({ home = false }: { home?: boolean }) {
@@ -33,7 +33,7 @@ const footerGroups = [
     ['Partnership inquiries', inquiry('Partnership inquiry')], ['Investment inquiries', inquiry('Investment inquiry')],
     ['Development collaboration', inquiry('Development collaboration')],
   ] },
-  { label: 'Support', links: [['FAQ', '/#faq'], ['Contact', inquiry('Reminising inquiry')]] },
+  { label: 'Support', links: [['FAQ', '/#faq'], ['Contact', '/contact/']] },
 ];
 
 export function Footer() {

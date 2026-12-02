@@ -179,3 +179,26 @@ details p { padding-inline: 1.4rem .5rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.contact-form { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #b7ae9e; border-radius: .9rem; background: var(--paper); }
+.contact-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.contact-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 1rem; }
+.contact-form label { display: grid; gap: .35rem; margin-bottom: 1rem; color: var(--midnight); font-weight: bold; }
+.contact-form label span { color: var(--olive); font-weight: normal; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: .55rem .75rem;
+  border: 1px solid #797360;
+  border-radius: .4rem;
+  background: var(--ivory);
+  color: var(--text);
+  font: inherit;
+  font-weight: normal;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button { border: 0; cursor: pointer; font-size: 1.1rem; }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
+.contact-form #contact-note, .contact-feedback { color: var(--olive); font-size: 1rem; }
+.contact-feedback { margin: .9rem 0 0; }
+.contact-feedback:empty { margin: 0; }
